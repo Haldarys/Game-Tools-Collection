@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-slate-100 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-white shadow-sm border border-slate-200 dark:bg-slate-900 dark:border-slate-800;
+  }
+  .icon-button {
+    @apply grid h-7 w-7 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200;
+  }
+  .menu {
+    @apply min-w-44 rounded-xl bg-white p-1 text-sm shadow-lg border border-slate-200 dark:bg-slate-800 dark:border-slate-700;
+  }
+  .menu-item {
+    @apply flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-700;
+  }
+  .btn {
+    @apply rounded-xl px-1 py-2 font-medium transition active:scale-95 disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-violet-100 text-violet-900 hover:bg-violet-200 dark:bg-violet-400/15 dark:text-violet-200 dark:hover:bg-violet-400/25;
+  }
+  .btn-secondary {
+    @apply border border-slate-300 bg-transparent text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+  .btn-neutral {
+    @apply bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700;
+  }
+  .btn-success {
+    @apply bg-emerald-100 text-emerald-900 hover:bg-emerald-200 dark:bg-emerald-400/15 dark:text-emerald-200 dark:hover:bg-emerald-400/25;
+  }
+  .btn-danger {
+    @apply bg-rose-100 text-rose-900 hover:bg-rose-200 dark:bg-rose-400/15 dark:text-rose-200 dark:hover:bg-rose-400/25;
+  }
+}

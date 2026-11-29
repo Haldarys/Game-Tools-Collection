@@ -11,7 +11,7 @@ import {
   readOrder,
 } from "../lib/layout";
 
-const BLOCKS_STORAGE_KEY = "modular-blocks-v1";
+const BLOCKS_STORAGE_KEY = "game-tools-collection-v1";
 
 const createBlockId = () => Math.random().toString(36).slice(2, 9);
 

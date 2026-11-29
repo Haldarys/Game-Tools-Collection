@@ -43,3 +43,13 @@
     @apply bg-rose-100 text-rose-900 hover:bg-rose-200 dark:bg-rose-400/15 dark:text-rose-200 dark:hover:bg-rose-400/25;
   }
 }
+
+@utility hide-number-arrows {
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}

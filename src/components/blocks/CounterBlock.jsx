@@ -2,7 +2,11 @@ const COUNTER_STEPS = [1, 2, 5, 10]; // à rendre configurable
 
 export default function CounterBlock({ state, setState }) {
   const value = state.n ?? 0;
+
+  const updateValue = (change) => setState({ n: parseFloat(change.target.value) });
+
   const add = (change) => setState({ n: value + change });
+
   const renderStepButtons = (sign) =>
     COUNTER_STEPS.map((step) => (
       <button
@@ -14,12 +18,22 @@ export default function CounterBlock({ state, setState }) {
         {step}
       </button>
     ));
+
   return (
     <div className="@container-size h-full">
       <div className="flex h-full flex-col items-center gap-[3cqmin] p-[4cqmin]">
-        <div className="flex min-h-0 flex-1 items-center justify-center text-[min(30cqh,24cqw)] font-semibold tabular-nums">
+        <input
+          type="number"
+          className="hide-number-arrows w-full min-h-0 flex-1 text-[min(30cqh,24cqw)] font-semibold text-center tabular-nums"
+          value={value}
+          onChange={updateValue}
+          onBlur={() => {
+            if (value === "" || isNaN(value)) setState({ n: 0 });
+          }}
+        />
+        {/* <div className="flex min-h-0 flex-1 items-center justify-center text-[min(30cqh,24cqw)] font-semibold tabular-nums">
           {value}
-        </div>
+        </div> */}
         <div className="grid w-full grid-cols-4 gap-[2cqmin]">{renderStepButtons(1)}</div>
         <div className="grid w-full grid-cols-4 gap-[2cqmin]">{renderStepButtons(-1)}</div>
         <button

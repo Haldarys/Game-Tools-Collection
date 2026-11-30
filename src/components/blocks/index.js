@@ -21,7 +21,7 @@ const blockDefinitions = {
         icon: Copy,
         placement: "bar",
         onClick: (blockContext) =>
-          navigator.clipboard?.writeText(String(blockContext.state.n ?? 0)),
+          navigator.clipboard?.writeText(String(blockContext.state.value ?? 0)),
       },
     ],
   },

@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUp, GripVertical, MoreHorizontal, X } from "lucide-react";
+import { ArrowDown, ArrowUp, GripVertical, MoreHorizontal, Palette, X } from "lucide-react";
+import { BLOCK_COLORS } from "../../lib/blockColors";
 import DropdownMenu from "./DropdownMenu";
 
 export default function BlockHeader({
@@ -11,6 +12,9 @@ export default function BlockHeader({
   onDragStart,
   onMoveInOrder,
 }) {
+  const appearance = blockContext.appearance || {};
+  const selectedColor = BLOCK_COLORS.find((color) => color.id === appearance.color);
+
   const barActions = isMobile
     ? []
     : blockDefinition.actions.filter((action) => action.placement === "bar");
@@ -20,6 +24,19 @@ export default function BlockHeader({
   );
 
   const menuItems = [];
+  const appearanceMenuItems = [
+    { title: "Couleur" },
+    {
+      label: "Aucune",
+      onClick: () => blockContext.setAppearance({ color: undefined }),
+    },
+    ...BLOCK_COLORS.map((color) => ({
+      label: color.label,
+      className: color.swatchClassName,
+      checked: color.id === selectedColor?.id,
+      onClick: () => blockContext.setAppearance({ color: color.id }),
+    })),
+  ];
 
   if (blockDefinition.sizes.length > 1) {
     menuItems.push({ title: "Taille" });
@@ -70,6 +87,7 @@ export default function BlockHeader({
           <button
             className="icon-button cursor-grab touch-none active:cursor-grabbing"
             aria-label="Déplacer le bloc"
+            title="Déplacer le bloc"
             onPointerDown={(pointerEvent) => {
               pointerEvent.preventDefault();
               onDragStart();
@@ -79,11 +97,16 @@ export default function BlockHeader({
           </button>
         )}
         <span
-          className={`flex items-center gap-1.5 truncate text-xs text-slate-400 ${isMobile ? "pl-1.5" : ""}`}
+          className={`flex items-center gap-1.5 truncate text-sm ${selectedColor?.textClassName || "text-slate-400"} ${isMobile ? "pl-1.5" : ""}`}
         >
           <blockDefinition.icon size={13} />
           {blockDefinition.label}
         </span>
+        <DropdownMenu
+          icon={Palette}
+          label="Choisir la couleur du bloc"
+          items={appearanceMenuItems}
+        />
       </div>
       <div className="flex items-center">
         {barActions.map((action) => (
@@ -101,6 +124,7 @@ export default function BlockHeader({
         <button
           className="icon-button"
           aria-label="Supprimer le bloc"
+          title="Supprimer le bloc"
           disabled={!canDelete}
           onClick={blockContext.remove}
         >

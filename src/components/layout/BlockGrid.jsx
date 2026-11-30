@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BLOCK_TYPES } from "../blocks";
+import { BLOCK_COLORS } from "../../lib/blockColors";
 import { CONFIG, drop, getFreeCells, getGridDimensions, readOrder } from "../../lib/layout";
 import BlockHeader from "./BlockHeader";
 import AddButton from "./AddButton";
@@ -115,19 +116,22 @@ export default function BlockGrid({ blocks, blocksApi, isMobile }) {
           {blocks.map((block) => {
             const blockDefinition = BLOCK_TYPES[block.type];
             const BlockComponent = blockDefinition.component;
+            const blockColor = BLOCK_COLORS.find((color) => color.id === block.appearance?.color);
             const blockOrderIndex = orderedBlocks.indexOf(block);
             const blockContext = {
               id: block.id,
               size: `${block.w}x${block.h}`,
               state: block.data,
+              appearance: block.appearance,
               setState: (statePatch) => blocksApi.setData(block.id, statePatch),
+              setAppearance: (statePatch) => blocksApi.setAppearance(block.id, statePatch),
               setSize: (newSize) => blocksApi.resize(block.id, newSize),
               remove: () => blocksApi.remove(block.id),
             };
             return (
               <section
                 key={block.id}
-                className={`card relative flex min-h-0 min-w-0 flex-col ${dragState?.id === block.id ? "opacity-50" : ""}`}
+                className={`card relative flex min-h-0 min-w-0 flex-col ${blockColor?.borderClassName || ""} ${dragState?.id === block.id ? "opacity-50" : ""}`}
                 style={
                   isMobile
                     ? {

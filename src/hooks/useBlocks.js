@@ -67,7 +67,15 @@ export default function useBlocks() {
     };
     const position = requestedPosition ||
       getFreeCells(blocks, gridDimensions)[0] || { x: 0, y: gridDimensions.rows };
-    const newBlock = { id: createBlockId(), type: blockType, w, h, data: {}, ...position };
+    const newBlock = {
+      id: createBlockId(),
+      type: blockType,
+      w,
+      h,
+      data: {},
+      appearance: { color: "" },
+      ...position,
+    };
     setBlocks((currentBlocks) => place([...currentBlocks, newBlock], newBlock.id, position));
   };
 
@@ -134,6 +142,25 @@ export default function useBlocks() {
   };
 
   /**
+   * Merges a partial state update into a block's appearance data.
+   * @param {string} id
+   * @param {Object} appearancePatch
+   * @returns {void}
+   */
+  const setAppearance = (id, appearancePatch) => {
+    setBlocks((currentBlocks) =>
+      currentBlocks.map((block) =>
+        block.id === id
+          ? {
+              ...block,
+              appearance: { ...(block.appearance || {}), ...appearancePatch },
+            }
+          : block,
+      ),
+    );
+  };
+
+  /**
    * Restores the block list saved before the last removal.
    * @returns {void}
    */
@@ -142,5 +169,16 @@ export default function useBlocks() {
     setUndoState(null);
   };
 
-  return { blocks, undo: undoState, add, remove, resize, move, step, setData, undoRemove };
+  return {
+    blocks,
+    undo: undoState,
+    add,
+    remove,
+    resize,
+    move,
+    step,
+    setData,
+    setAppearance,
+    undoRemove,
+  };
 }

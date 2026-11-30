@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 
-// items : { title } (intitulé de section) ou { label, icon, onClick, disabled, checked }
-export default function DropdownMenu({ icon: Icon, items }) {
+// items : { title } (intitulé de section) ou { label, icon, onClick, disabled, checked, className }
+export default function DropdownMenu({ icon: Icon, items, label = "Plus d’actions" }) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -21,7 +21,8 @@ export default function DropdownMenu({ icon: Icon, items }) {
     <div ref={menuRef} className="relative">
       <button
         className="icon-button"
-        aria-label="Plus d’actions"
+        aria-label={label}
+        title={label}
         onClick={() => setOpen((isOpen) => !isOpen)}
       >
         <Icon size={16} />
@@ -37,13 +38,23 @@ export default function DropdownMenu({ icon: Icon, items }) {
               <button
                 key={itemIndex}
                 className="menu-item"
+                aria-label={item.label}
                 disabled={item.disabled}
                 onClick={() => {
                   setOpen(false);
                   item.onClick();
                 }}
               >
-                {item.icon ? <item.icon size={15} /> : <span className="w-[15px]" />}
+                {item.className ? (
+                  <span
+                    className={`h-3 w-3 shrink-0 rounded-full ${item.className}`}
+                    aria-hidden="true"
+                  />
+                ) : item.icon ? (
+                  <item.icon size={15} />
+                ) : (
+                  <span className="w-[15px]" />
+                )}
                 <span className="flex-1">{item.label}</span>
                 {item.checked && <Check size={14} />}
               </button>

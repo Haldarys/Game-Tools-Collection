@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Dices } from "lucide-react";
+import defineBlock from "./defineBlock";
 
 const DEFAULT_DICE_DURATION = 1.5;
 
@@ -112,3 +113,12 @@ export default function DiceBlock({ state, setState }) {
     </div>
   );
 }
+
+export const diceDefinition = defineBlock({
+  type: "dice",
+  label: "Dé",
+  icon: Dices,
+  component: DiceBlock,
+  sizes: ["1x1", "2x2"],
+  defaultSize: "1x1",
+});

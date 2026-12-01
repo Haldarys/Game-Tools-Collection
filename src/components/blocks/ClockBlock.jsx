@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Clock, RotateCcw } from "lucide-react";
+import defineBlock from "./defineBlock";
 
 export default function ClockBlock({ state, setState }) {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -89,3 +90,12 @@ export default function ClockBlock({ state, setState }) {
     </div>
   );
 }
+
+export const clockDefinition = defineBlock({
+  type: "clock",
+  label: "Horloge",
+  icon: Clock,
+  component: ClockBlock,
+  sizes: ["1x1", "2x2"],
+  defaultSize: "1x1",
+});

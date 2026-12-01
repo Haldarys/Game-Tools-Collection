@@ -1,3 +1,6 @@
+import { Copy, Hash } from "lucide-react";
+import defineBlock from "./defineBlock";
+
 const COUNTER_STEPS = [1, 2, 5, 10]; // à rendre configurable
 
 export default function CounterBlock({ state, setState }) {
@@ -43,3 +46,22 @@ export default function CounterBlock({ state, setState }) {
     </div>
   );
 }
+
+export const counterDefinition = defineBlock({
+  type: "counter",
+  label: "Compteur",
+  icon: Hash,
+  component: CounterBlock,
+  sizes: ["1x1"],
+  defaultSize: "1x1",
+  actions: [
+    {
+      id: "copy",
+      label: "Copier la valeur",
+      icon: Copy,
+      placement: "bar",
+      onClick: (blockContext) =>
+        navigator.clipboard?.writeText(String(blockContext.state.value ?? 0)),
+    },
+  ],
+});

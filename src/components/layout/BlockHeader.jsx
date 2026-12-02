@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, GripVertical, MoreHorizontal, Palette, X } from "lucide-react";
 import { BLOCK_COLORS } from "../../lib/blockColors";
 import DropdownMenu from "./DropdownMenu";
+import ColorSelectionMenu from "./ColorSelectionMenu";
 
 export default function BlockHeader({
   blockDefinition,
@@ -24,19 +25,6 @@ export default function BlockHeader({
   );
 
   const menuItems = [];
-  const appearanceMenuItems = [
-    { title: "Couleur" },
-    {
-      label: "Aucune",
-      onClick: () => blockContext.setAppearance({ color: undefined }),
-    },
-    ...BLOCK_COLORS.map((color) => ({
-      label: color.label,
-      className: color.swatchClassName,
-      checked: color.id === selectedColor?.id,
-      onClick: () => blockContext.setAppearance({ color: color.id }),
-    })),
-  ];
 
   if (blockDefinition.sizes.length > 1) {
     menuItems.push({ title: "Taille" });
@@ -102,10 +90,14 @@ export default function BlockHeader({
           <blockDefinition.icon size={13} />
           {blockDefinition.label}
         </span>
-        <DropdownMenu
+        <ColorSelectionMenu
           icon={Palette}
           label="Choisir la couleur du bloc"
-          items={appearanceMenuItems}
+          direction="right"
+          currentColor={appearance.color}
+          onSelectColor={(colorId) => {
+            blockContext.setAppearance({ color: colorId });
+          }}
         />
       </div>
       <div className="flex items-center">

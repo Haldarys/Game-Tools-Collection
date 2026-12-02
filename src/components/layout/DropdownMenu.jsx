@@ -1,10 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 
-// items : { title } (intitulé de section) ou { label, icon, onClick, disabled, checked, className }
-export default function DropdownMenu({ icon: Icon, items, label = "Plus d’actions" }) {
+const directionClasses = {
+  left: "right-0",
+  right: "left-0",
+};
+
+// items : { title } (intitulé de section) ou { label, icon, onClick, disabled, checked }
+export default function DropdownMenu({
+  icon: Icon,
+  items,
+  label = "Plus d’actions",
+  direction = "left",
+}) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
+
+  const directionClass = directionClasses[direction] || directionClasses.right;
 
   useEffect(() => {
     if (!open) return;
@@ -28,7 +40,7 @@ export default function DropdownMenu({ icon: Icon, items, label = "Plus d’acti
         <Icon size={16} />
       </button>
       {open && (
-        <div className="menu absolute right-0 top-full z-30 mt-1">
+        <div className={`menu absolute ${directionClass} top-full z-30 mt-1`}>
           {items.map((item, itemIndex) =>
             item.title ? (
               <div key={itemIndex} className="px-2.5 pb-1 pt-2 text-xs font-medium text-slate-400">
@@ -45,16 +57,7 @@ export default function DropdownMenu({ icon: Icon, items, label = "Plus d’acti
                   item.onClick();
                 }}
               >
-                {item.className ? (
-                  <span
-                    className={`h-3 w-3 shrink-0 rounded-full ${item.className}`}
-                    aria-hidden="true"
-                  />
-                ) : item.icon ? (
-                  <item.icon size={15} />
-                ) : (
-                  <span className="w-[15px]" />
-                )}
+                {item.icon ? <item.icon size={15} /> : <span className="w-[15px]" />}
                 <span className="flex-1">{item.label}</span>
                 {item.checked && <Check size={14} />}
               </button>

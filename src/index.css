@@ -24,6 +24,12 @@
   .menu-item {
     @apply flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-slate-100 disabled:opacity-40 dark:hover:bg-slate-700;
   }
+  .color-menu {
+    @apply flex flex-wrap gap-2 min-w-40 rounded-xl bg-white p-2 text-sm shadow-lg border border-slate-200 dark:bg-slate-800 dark:border-slate-700;
+  }
+  .color-menu-item {
+    @apply rounded-xl p-2 cursor-pointer hover:opacity-60;
+  }
   .btn {
     @apply rounded-xl px-1 py-2 font-medium transition active:scale-95 disabled:opacity-50;
   }

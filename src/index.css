@@ -13,7 +13,7 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl bg-white shadow-sm border border-slate-200 dark:bg-slate-900 dark:border-slate-800;
+    @apply rounded-2xl bg-white shadow-sm border-2 border-slate-200 dark:bg-slate-900 dark:border-slate-800;
   }
   .icon-button {
     @apply grid h-7 w-7 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 disabled:hover:bg-transparent dark:hover:bg-slate-800 dark:hover:text-slate-200;

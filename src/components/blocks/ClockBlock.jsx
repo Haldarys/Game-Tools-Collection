@@ -46,7 +46,7 @@ export default function ClockBlock({ state, setState }) {
               onClick={() => setState({ history: [] })}
               disabled={history.length === 0}
             >
-              <RotateCcw size={14} />
+              <RotateCcw size={16} />
             </button>
           </div>
           <ol className="mt-2 min-h-0 flex-1 space-y-1 md:space-y-2 overflow-y-auto">

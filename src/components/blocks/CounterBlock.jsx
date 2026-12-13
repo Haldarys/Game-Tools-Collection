@@ -8,6 +8,7 @@ export default function CounterBlock({ state, setState }) {
   const value = state.value ?? 0;
   const history = Array.isArray(state.history) ? state.history : [];
   const valueBeforeEdit = useRef();
+  const cancelValueEdit = useRef(false);
   const [pendingRestore, setPendingRestore] = useState(null);
 
   const saveHistory = (nextValue, previousValue) => {
@@ -61,13 +62,20 @@ export default function CounterBlock({ state, setState }) {
         <div className="flex min-h-0 w-full flex-1">
           <input
             type="number"
-            className="hide-number-arrows h-full min-h-0 min-w-0 flex-1 text-[min(30cqh,24cqw)] font-semibold text-center tabular-nums"
+            className="hide-number-arrows h-full min-h-0 min-w-0 flex-1 text-[min(30cqh,24cqw)] font-semibold text-center tabular-nums focus:outline-violet-400"
             value={value}
             onChange={updateValue}
             onFocus={() => {
               valueBeforeEdit.current = value;
+              cancelValueEdit.current = false;
             }}
             onBlur={() => {
+              if (cancelValueEdit.current) {
+                cancelValueEdit.current = false;
+                valueBeforeEdit.current = undefined;
+                return;
+              }
+
               // # Modifie le state lorsqu'on relache l'input
               const nextValue = value === "" || isNaN(value) ? 0 : value;
               if (valueBeforeEdit.current !== undefined && valueBeforeEdit.current !== nextValue) {
@@ -75,6 +83,21 @@ export default function CounterBlock({ state, setState }) {
               }
               valueBeforeEdit.current = undefined;
               if (value === "" || isNaN(value)) setState({ value: nextValue });
+            }}
+            onKeyDown={(keyEvent) => {
+              if (keyEvent.key === "Enter") {
+                keyEvent.preventDefault();
+                keyEvent.currentTarget.blur();
+              }
+
+              if (keyEvent.key === "Escape") {
+                keyEvent.preventDefault();
+                cancelValueEdit.current = true;
+                if (valueBeforeEdit.current !== undefined) {
+                  setState({ value: valueBeforeEdit.current });
+                }
+                keyEvent.currentTarget.blur();
+              }
             }}
           />
           <aside className="flex h-full w-1/3 min-h-0 min-w-0 flex-col border-l border-slate-200 p-[2cqmin] dark:border-slate-800 2xl:w-1/4">

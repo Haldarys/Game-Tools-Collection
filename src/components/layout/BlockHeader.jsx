@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { ArrowDown, ArrowUp, GripVertical, MoreHorizontal, Palette, X } from "lucide-react";
 import { BLOCK_COLORS } from "../../lib/blockColors";
 import DropdownMenu from "./DropdownMenu";
@@ -13,8 +14,33 @@ export default function BlockHeader({
   onDragStart,
   onMoveInOrder,
 }) {
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [titleDraft, setTitleDraft] = useState("");
+  const cancelTitleEditRef = useRef(false);
   const appearance = blockContext.appearance || {};
+  const blockTitle = blockContext.state.headerTitle?.trim() || blockDefinition.label;
   const selectedColor = BLOCK_COLORS.find((color) => color.id === appearance.color);
+
+  const startEditingTitle = () => {
+    cancelTitleEditRef.current = false;
+    setTitleDraft(blockContext.state.headerTitle?.trim() || "");
+    setIsEditingTitle(true);
+  };
+
+  const saveTitle = () => {
+    if (cancelTitleEditRef.current) {
+      cancelTitleEditRef.current = false;
+      return;
+    }
+
+    blockContext.setState({ headerTitle: titleDraft.trim() });
+    setIsEditingTitle(false);
+  };
+
+  const cancelTitleEdit = () => {
+    cancelTitleEditRef.current = true;
+    setIsEditingTitle(false);
+  };
 
   const barActions = isMobile
     ? []
@@ -69,7 +95,7 @@ export default function BlockHeader({
   }
 
   return (
-    <header className="flex h-9 shrink-0 items-center justify-between px-1.5">
+    <header className="grid h-9 shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] items-center px-1.5">
       <div className="flex min-w-0 items-center gap-1">
         {!isMobile && (
           <button
@@ -84,12 +110,6 @@ export default function BlockHeader({
             <GripVertical size={16} />
           </button>
         )}
-        <span
-          className={`flex items-center gap-1.5 truncate text-sm ${selectedColor?.textClassName || "text-slate-400"} ${isMobile ? "pl-1.5" : ""}`}
-        >
-          <blockDefinition.icon size={13} />
-          {blockDefinition.label}
-        </span>
         <ColorSelectionMenu
           icon={Palette}
           label="Choisir la couleur du bloc"
@@ -100,7 +120,40 @@ export default function BlockHeader({
           }}
         />
       </div>
-      <div className="flex items-center">
+      <div className="flex min-w-0 justify-center">
+        {isEditingTitle ? (
+          <input
+            autoFocus
+            className="w-full min-w-0 rounded bg-transparent px-1 text-center text-sm outline-violet-400"
+            aria-label="Titre du bloc"
+            value={titleDraft}
+            onChange={(changeEvent) => setTitleDraft(changeEvent.target.value)}
+            onBlur={saveTitle}
+            onKeyDown={(keyEvent) => {
+              if (keyEvent.key === "Enter") {
+                keyEvent.preventDefault();
+                keyEvent.currentTarget.blur();
+              }
+              if (keyEvent.key === "Escape") {
+                keyEvent.preventDefault();
+                cancelTitleEdit();
+              }
+            }}
+          />
+        ) : (
+          <button
+            type="button"
+            className={`flex min-w-0 max-w-full items-center justify-center gap-1.5 truncate rounded px-1 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 ${selectedColor?.textClassName || "text-slate-400"}`}
+            aria-label={`Modifier le titre du bloc ${blockTitle}`}
+            title="Modifier le titre du bloc"
+            onClick={startEditingTitle}
+          >
+            <blockDefinition.icon size={13} className="shrink-0" />
+            <span className="truncate">{blockTitle}</span>
+          </button>
+        )}
+      </div>
+      <div className="flex min-w-0 items-center justify-end">
         {barActions.map((action) => (
           <button
             key={action.id}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Copy, Hash, RotateCcw } from "lucide-react";
 import defineBlock from "./defineBlock";
+import clsx from "clsx";
 
 const COUNTER_STEPS = [1, 2, 5, 10]; // à rendre configurable
 
@@ -48,7 +49,7 @@ export default function CounterBlock({ state, setState }) {
     COUNTER_STEPS.map((step) => (
       <button
         key={step}
-        className={`btn text-[max(12px,5.5cqmin)] ${sign > 0 ? "btn-primary" : "btn-danger"}`}
+        className={clsx("btn text-[max(12px,5.5cqmin)]", sign > 0 ? "btn-primary" : "btn-danger")}
         onClick={() => add(sign * step)}
       >
         {sign > 0 ? "+" : "−"}
@@ -109,11 +110,12 @@ export default function CounterBlock({ state, setState }) {
                   return (
                     <li
                       key={index}
-                      className={`rounded-md px-1.5 py-1.5 ${
+                      className={clsx(
+                        "rounded-md px-1.5 py-1.5",
                         pendingRestore?.index === index
                           ? "bg-slate-200 dark:bg-slate-700"
-                          : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800"
-                      }`}
+                          : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800",
+                      )}
                     >
                       <div
                         className="flex items-baseline justify-center gap-1 tabular-nums leading-none font-semibold"

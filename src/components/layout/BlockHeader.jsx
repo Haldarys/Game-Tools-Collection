@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, GripVertical, MoreHorizontal, Palette, X } from "lu
 import { BLOCK_COLORS } from "../../lib/blockColors";
 import DropdownMenu from "./DropdownMenu";
 import ColorSelectionMenu from "./ColorSelectionMenu";
+import clsx from "clsx";
 
 export default function BlockHeader({
   blockDefinition,
@@ -143,7 +144,10 @@ export default function BlockHeader({
         ) : (
           <button
             type="button"
-            className={`flex min-w-0 max-w-full items-center justify-center gap-1.5 truncate rounded px-1 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 ${selectedColor?.textClassName || "text-slate-400"}`}
+            className={clsx(
+              "flex min-w-0 max-w-full items-center justify-center gap-1.5 truncate rounded px-1 text-sm hover:bg-slate-100 dark:hover:bg-slate-800",
+              selectedColor?.textClassName || "text-slate-400",
+            )}
             aria-label={`Modifier le titre du bloc ${blockTitle}`}
             title="Modifier le titre du bloc"
             onClick={startEditingTitle}

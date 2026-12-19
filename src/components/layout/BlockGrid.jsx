@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import { BLOCK_TYPES } from "../blocks";
 import { BLOCK_COLORS } from "../../lib/blockColors";
@@ -109,7 +110,11 @@ export default function BlockGrid({ blocks, blocksApi, isMobile }) {
 
   return (
     <div
-      className={`flex h-dvh gap-3 p-3 ${addButtonOnRight ? "flex-row" : "flex-col"} ${dragState ? "select-none" : ""}`}
+      className={clsx(
+        "flex h-dvh gap-3 p-3",
+        addButtonOnRight ? "flex-row" : "flex-col",
+        dragState && "select-none",
+      )}
     >
       <div className="min-h-0 min-w-0 flex-1 overflow-auto">
         <div ref={gridRef} className="grid" style={{ ...gridLayoutStyle, gap: GRID_GAP }}>
@@ -131,7 +136,11 @@ export default function BlockGrid({ blocks, blocksApi, isMobile }) {
             return (
               <section
                 key={block.id}
-                className={`card relative flex min-h-0 min-w-0 flex-col ${blockColor?.borderClassName || ""} ${dragState?.id === block.id ? "opacity-50" : ""}`}
+                className={clsx(
+                  "card relative flex min-h-0 min-w-0 flex-col",
+                  blockColor?.borderClassName || "",
+                  dragState?.id === block.id && "opacity-50",
+                )}
                 style={
                   isMobile
                     ? {

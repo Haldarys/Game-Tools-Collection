@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BLOCK_COLORS } from "../../lib/blockColors";
+import clsx from "clsx";
 
 const directionClasses = {
   left: "right-0",
@@ -50,7 +51,10 @@ export default function ColorSelectionMenu({
               <button
                 key={color.id}
                 type="button"
-                className={`color-menu-item ${color.swatchClassName} ${isSelected ? `outline-2 outline-offset-2 ${color.outlineClassName}` : ""}`}
+                className={clsx(
+                  `color-menu-item ${color.swatchClassName}`,
+                  isSelected && `outline-2 outline-offset-2 ${color.outlineClassName}`,
+                )}
                 title={color.label}
                 aria-label={color.label}
                 aria-pressed={isSelected}

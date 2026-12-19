@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Dices } from "lucide-react";
 import defineBlock from "./defineBlock";
+import clsx from "clsx";
 
 const DEFAULT_DICE_DURATION = 1.5;
 
@@ -59,7 +60,10 @@ export default function DiceBlock({ state, setState }) {
     <div className="@container-size h-full">
       <div className="flex h-full flex-col items-center gap-[3cqmin] p-[4cqmin]">
         <div
-          className={`flex min-h-0 flex-1 items-center justify-center text-[min(34cqh,26cqw)] font-semibold tabular-nums transition-colors ${rolling ? "text-violet-500 dark:text-violet-300" : ""}`}
+          className={clsx(
+            "flex min-h-0 flex-1 items-center justify-center text-[min(34cqh,26cqw)] font-semibold tabular-nums transition-colors",
+            rolling && "text-violet-500 dark:text-violet-300",
+          )}
         >
           {displayedValue}
         </div>

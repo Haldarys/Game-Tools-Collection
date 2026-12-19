@@ -15,24 +15,34 @@ export default function BlockMenu({
   menuPlacement = "center",
 }) {
   const menuRef = useRef(null);
+
   useEffect(() => {
     const closeOnOutsidePointerDown = (pointerEvent) => {
       if (!menuRef.current?.contains(pointerEvent.target)) onClose();
     };
+
     document.addEventListener("pointerdown", closeOnOutsidePointerDown);
     return () => document.removeEventListener("pointerdown", closeOnOutsidePointerDown);
   }, []);
-  const blockTypeOptions = Object.entries(BLOCK_TYPES).map(([blockType, blockDefinition]) => (
-    <button
-      key={blockType}
-      className="menu-item py-2"
-      onClick={() => onSelectBlockType(blockType)}
-    >
-      <blockDefinition.icon size={16} />
-      {blockDefinition.label}
-    </button>
-  ));
-  if (isMobile)
+
+  const blockTypeOptions = Object.entries(BLOCK_TYPES).map(([blockType, blockDefinition]) => {
+    const disabled = blockDefinition.disabled || (blockDefinition.mobileOnly && !isMobile);
+
+    return (
+      <button
+        key={blockType}
+        className="menu-item py-2"
+        disabled={disabled}
+        onClick={() => onSelectBlockType(blockType)}
+      >
+        {blockDefinition.icon && <blockDefinition.icon size={16} />}
+        {blockDefinition.label}
+        {!isMobile && blockDefinition.mobileOnly && " (Mobile uniquement)"}
+      </button>
+    );
+  });
+
+  if (isMobile) {
     return (
       <div className="fixed inset-0 z-50 grid items-end bg-slate-900/40">
         <div ref={menuRef} className="menu min-w-0 rounded-b-none rounded-t-2xl p-3 pb-8">
@@ -41,6 +51,8 @@ export default function BlockMenu({
         </div>
       </div>
     );
+  }
+
   return (
     <div ref={menuRef} className={`menu absolute z-40 ${MENU_POSITIONS[menuPlacement]}`}>
       {blockTypeOptions}

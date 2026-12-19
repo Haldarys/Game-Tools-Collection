@@ -2,9 +2,18 @@
 import { clockDefinition } from "./ClockBlock";
 import { counterDefinition } from "./CounterBlock";
 import { diceDefinition } from "./DiceBlock";
+import { fingerSelectorDefinition } from "./FingerSelectorBlock";
 import { noteDefinition } from "./NoteBlock";
+import { timerDefinition } from "./TimerBlock";
 
-const blockDefinitions = [counterDefinition, noteDefinition, clockDefinition, diceDefinition];
+const blockDefinitions = [
+  counterDefinition,
+  noteDefinition,
+  clockDefinition,
+  diceDefinition,
+  fingerSelectorDefinition,
+  timerDefinition,
+];
 
 export const BLOCK_TYPES = Object.fromEntries(
   blockDefinitions.map((blockDefinition) => {

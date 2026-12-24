@@ -72,14 +72,14 @@ function renderDiceCard(dice, onRoll, globalRolling) {
       onClick={() => {
         onRoll(dice.id);
       }}
-      className="flex min-h-20 min-w-0 flex-col items-center justify-center gap-1 p-3"
+      className="flex min-w-0 flex-col items-center justify-center gap-0.5 px-1"
     >
       <span className="text-sm font-medium text-slate-500 dark:text-slate-400">{dice.name}</span>
       <DiceFace
         name={dice.name}
         value={dice.displayedValue ?? dice.result ?? "?"}
         rolling={dice.rolling}
-        className="w-16 text-xl"
+        className="w-[min(13cqh,13cqw)] md:w-[min(15cqh,15cqw)]"
       />
     </button>
   );
@@ -94,6 +94,11 @@ export default function DiceBlock({ state, setState }) {
       rolling: false,
     }));
   });
+
+  const diceTotal = diceSet.reduce((total, dice) => {
+    return total + (dice.result ?? 0);
+  }, 0);
+
   // Keeps timer callbacks on the latest dice set instead of a stale render snapshot.
   const currentDiceSetRef = useRef(diceSet);
   // Tracks each die's individual roll timers so they can be restarted or cleared.
@@ -277,26 +282,31 @@ export default function DiceBlock({ state, setState }) {
   return (
     <div className="@container-size h-full">
       <div className="flex h-full flex-col gap-[2cqmin] p-[4cqmin]">
-        {
-          <div className="flex flex-wrap flex-1 w-4/5 self-center justify-center gap-4 overflow-y-scroll">
+        <div className="relative flex min-h-0 flex-1 w-full md:w-4/5 self-center">
+          <div className="flex h-full w-full flex-wrap justify-center gap-x-2 overflow-y-scroll">
             {diceSet.map((dice) => {
               return renderDiceCard(dice, rollDice, globalRolling);
             })}
           </div>
-        }
+          {diceSet.length > 0 && (
+            <div className="pointer-events-none absolute bottom-2 right-2 z-10 rounded-md bg-white/70 px-3 py-1.5 text-[max(12px,5cqh)] font-semibold tabular-nums shadow-md">
+              Total : {diceTotal}
+            </div>
+          )}
+        </div>
         <div className="flex flex-wrap w-full justify-center gap-2">
           {DICE_PRESETS.map((preset) => {
             return (
               <button
                 key={preset.name}
                 type="button"
-                className="btn btn-secondary p-2 text-[max(10px,3cqmin)]"
+                className="btn btn-ghost p-[1cqw]"
                 aria-label={`Ajouter un ${preset.name}`}
                 onClick={() => {
                   addDice(preset);
                 }}
               >
-                <DiceFace name={preset.name} value={preset.name} className="w-10 text-[8px]" />
+                <DiceFace name={preset.name} value={preset.name} className="w-[min(10cqh,10cqw)]" />
               </button>
             );
           })}

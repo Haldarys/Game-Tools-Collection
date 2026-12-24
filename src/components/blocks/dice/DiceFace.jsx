@@ -28,7 +28,10 @@ const diceImages = {
 export default function DiceFace({ name, value, rolling = false, className = "" }) {
   return (
     <span
-      className={clsx("relative inline-flex aspect-square items-center justify-center", className)}
+      className={clsx(
+        "@container relative inline-flex aspect-square items-center justify-center",
+        className,
+      )}
       aria-hidden="true"
     >
       <img
@@ -39,7 +42,7 @@ export default function DiceFace({ name, value, rolling = false, className = "" 
       />
       <span
         className={clsx(
-          "absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 font-semibold leading-none tabular-nums transition-colors",
+          "absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-[clamp(8px,30cqw,24px)] font-semibold leading-none tabular-nums transition-colors",
           name === "D4" && "top-[55%]",
           rolling ? "text-violet-500 dark:text-violet-300" : "text-slate-900",
         )}

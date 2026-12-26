@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Dices } from "lucide-react";
 import defineBlock from "./defineBlock";
 import DiceFace from "./dice/DiceFace";
+import Modal from "../layout/Modal";
 
 const DEFAULT_DICE_DURATION = 1.5;
 
@@ -111,6 +112,12 @@ export default function DiceBlock({ state, setState }) {
   const globalRollTimersRef = useRef(null);
   const [globalRolling, setGlobalRolling] = useState(false);
 
+  // Custom die
+  const [isCustomDieModalOpen, setIsCustomDieModalOpen] = useState(false);
+  const [customDieName, setCustomDieName] = useState("");
+  const [customDieMin, setCustomDieMin] = useState("1");
+  const [customDieMax, setCustomDieMax] = useState("6");
+
   /**
    * Persists the given dice set without temporary display fields.
    * @param {Array} diceSetToPersist
@@ -134,6 +141,27 @@ export default function DiceBlock({ state, setState }) {
     updateDiceSet(newDiceSet);
     persistDiceSet(newDiceSet);
     rollDice(newDice.id);
+  };
+
+  /**
+   * Adds a custom die from the modal form.
+   * @param {Object} submitEvent
+   * @returns {void}
+   */
+  const addCustomDie = (submitEvent) => {
+    submitEvent.preventDefault();
+    let name = customDieName.trim();
+    if (!name) {
+      name = "Dé personnalisé";
+    }
+
+    addDice({
+      name,
+      min: Number(customDieMin),
+      max: Number(customDieMax),
+    });
+    setCustomDieName("");
+    setIsCustomDieModalOpen(false);
   };
 
   const removeDice = (diceId) => {
@@ -328,6 +356,17 @@ export default function DiceBlock({ state, setState }) {
               </button>
             );
           })}
+          <button
+            key="D?"
+            type="button"
+            className="btn btn-ghost p-[1cqw]"
+            aria-label="Ajouter un dé personnalisé"
+            onClick={() => {
+              setIsCustomDieModalOpen(true);
+            }}
+          >
+            <DiceFace name="D?" value="?" className="w-[min(10cqh,10cqw)]" />
+          </button>
         </div>
         <div className="flex gap-3">
           <button
@@ -359,6 +398,63 @@ export default function DiceBlock({ state, setState }) {
           </div>
         </div>
       </div>
+      <Modal
+        open={isCustomDieModalOpen}
+        title="Dé personnalisé"
+        onClose={() => {
+          setIsCustomDieModalOpen(false);
+        }}
+      >
+        <form className="flex flex-col gap-3" onSubmit={addCustomDie}>
+          <label className="flex flex-col gap-1 text-sm text-slate-500">
+            Nom
+            <input
+              className={inputClasses}
+              name="name"
+              type="text"
+              placeholder="Dé personnalisé"
+              value={customDieName}
+              onChange={(changeEvent) => {
+                setCustomDieName(changeEvent.target.value);
+              }}
+            />
+          </label>
+          <div className="flex gap-3">
+            <label className="flex flex-1 flex-col gap-1 text-sm text-slate-500">
+              Minimum
+              <input
+                className={inputClasses}
+                name="min"
+                type="number"
+                step="1"
+                required
+                value={customDieMin}
+                onChange={(changeEvent) => {
+                  setCustomDieMin(changeEvent.target.value);
+                }}
+              />
+            </label>
+            <label className="flex flex-1 flex-col gap-1 text-sm text-slate-500">
+              Maximum
+              <input
+                className={inputClasses}
+                name="max"
+                type="number"
+                min={Number(customDieMin) + 1}
+                step="1"
+                required
+                value={customDieMax}
+                onChange={(changeEvent) => {
+                  setCustomDieMax(changeEvent.target.value);
+                }}
+              />
+            </label>
+          </div>
+          <button type="submit" className="btn btn-primary">
+            Ajouter le dé
+          </button>
+        </form>
+      </Modal>
     </div>
   );
 }

@@ -15,6 +15,7 @@ const diceImages = {
   D12: d12Shape,
   D20: d20Shape,
   D100: d100Shape,
+  "D?": d6Shape,
 };
 
 /**
@@ -26,6 +27,8 @@ const diceImages = {
  * @returns {Object}
  */
 export default function DiceFace({ name, value, rolling = false, className = "" }) {
+  const diceImage = diceImages[name] ?? d6Shape;
+
   return (
     <span
       className={clsx(
@@ -35,7 +38,7 @@ export default function DiceFace({ name, value, rolling = false, className = "" 
       aria-hidden="true"
     >
       <img
-        src={diceImages[name]}
+        src={diceImage}
         alt=""
         draggable="false"
         className="absolute inset-0 h-full w-full select-none"

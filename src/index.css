@@ -31,7 +31,7 @@
     @apply rounded-xl p-2 cursor-pointer hover:opacity-60;
   }
   .btn {
-    @apply rounded-xl px-1 py-2 font-medium transition active:scale-95 disabled:opacity-50;
+    @apply rounded-xl px-0 py-1 md:px-1 md:py-2 font-medium transition active:scale-95 disabled:opacity-50;
   }
   .btn-primary {
     @apply bg-violet-100 text-violet-900 hover:bg-violet-200 dark:bg-violet-400/15 dark:text-violet-200 dark:hover:bg-violet-400/25;

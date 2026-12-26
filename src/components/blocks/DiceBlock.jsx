@@ -60,7 +60,7 @@ const generateRandomValue = (dice) => {
  * @param {boolean} globalRolling
  * @returns {Object}
  */
-function renderDiceCard(dice, onRoll, globalRolling) {
+function renderDiceCard(dice, onRoll, onRemove, globalRolling) {
   return (
     <button
       key={dice.id}
@@ -71,6 +71,10 @@ function renderDiceCard(dice, onRoll, globalRolling) {
       disabled={globalRolling}
       onClick={() => {
         onRoll(dice.id);
+      }}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        onRemove(dice.id);
       }}
       className="flex min-w-0 flex-col items-center justify-center gap-0.5 px-1"
     >
@@ -130,6 +134,20 @@ export default function DiceBlock({ state, setState }) {
     updateDiceSet(newDiceSet);
     persistDiceSet(newDiceSet);
     rollDice(newDice.id);
+  };
+
+  const removeDice = (diceId) => {
+    const activeTimers = rollTimersRef.current.get(diceId);
+    if (activeTimers) {
+      clearInterval(activeTimers.intervalId);
+      clearTimeout(activeTimers.timeoutId);
+      rollTimersRef.current.delete(diceId);
+    }
+
+    const newDiceSet = currentDiceSetRef.current.filter((dice) => dice.id !== diceId);
+
+    updateDiceSet(newDiceSet);
+    persistDiceSet(newDiceSet);
   };
 
   const rollDice = (diceId) => {
@@ -285,7 +303,7 @@ export default function DiceBlock({ state, setState }) {
         <div className="relative flex min-h-0 flex-1 w-full md:w-4/5 self-center">
           <div className="flex h-full w-full flex-wrap justify-center gap-x-2 overflow-y-scroll">
             {diceSet.map((dice) => {
-              return renderDiceCard(dice, rollDice, globalRolling);
+              return renderDiceCard(dice, rollDice, removeDice, globalRolling);
             })}
           </div>
           {diceSet.length > 0 && (

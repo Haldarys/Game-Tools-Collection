@@ -31,7 +31,7 @@
     @apply rounded-xl p-2 cursor-pointer hover:opacity-60;
   }
   .btn {
-    @apply rounded-xl px-0 py-1 md:px-1 md:py-2 font-medium transition active:scale-95 disabled:opacity-50;
+    @apply rounded-xl px-0 py-1 md:px-1 md:py-2 font-medium select-none transition active:scale-95 disabled:opacity-50;
   }
   .btn-primary {
     @apply bg-violet-100 text-violet-900 hover:bg-violet-200 dark:bg-violet-400/15 dark:text-violet-200 dark:hover:bg-violet-400/25;
@@ -50,6 +50,24 @@
   }
   .btn-danger {
     @apply bg-rose-100 text-rose-900 hover:bg-rose-200 dark:bg-rose-400/15 dark:text-rose-200 dark:hover:bg-rose-400/25;
+  }
+  .btn-outline-primary {
+    @apply border border-violet-400 bg-transparent text-violet-900 hover:bg-violet-100 dark:border-violet-400 dark:bg-transparent dark:text-violet-200 dark:hover:bg-violet-400/15;
+  }
+  .btn-outline-secondary {
+    @apply border border-slate-300 bg-transparent text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-transparent dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+  .btn-outline-ghost {
+    @apply border border-slate-300 bg-transparent text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-transparent dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+  .btn-outline-neutral {
+    @apply border border-slate-400 bg-transparent text-slate-600 hover:bg-slate-100 dark:border-slate-600 dark:bg-transparent dark:text-slate-300 dark:hover:bg-slate-800;
+  }
+  .btn-outline-success {
+    @apply border border-emerald-500 bg-transparent text-emerald-900 hover:bg-emerald-100 dark:border-emerald-400 dark:bg-transparent dark:text-emerald-200 dark:hover:bg-emerald-400/15;
+  }
+  .btn-outline-danger {
+    @apply border border-rose-500 bg-transparent text-rose-900 hover:bg-rose-100 dark:border-rose-400 dark:bg-transparent dark:text-rose-200 dark:hover:bg-rose-400/15;
   }
 }
 

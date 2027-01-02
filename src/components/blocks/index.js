@@ -4,6 +4,7 @@ import { counterDefinition } from "./CounterBlock";
 import { diceDefinition } from "./DiceBlock";
 import { fingerSelectorDefinition } from "./FingerSelectorBlock";
 import { noteDefinition } from "./NoteBlock";
+import { pointsCounterDefinition } from "./PointsCounterBlock";
 import { timerDefinition } from "./TimerBlock";
 
 const blockDefinitions = [
@@ -11,6 +12,7 @@ const blockDefinitions = [
   noteDefinition,
   clockDefinition,
   diceDefinition,
+  pointsCounterDefinition,
   fingerSelectorDefinition,
   timerDefinition,
 ];
